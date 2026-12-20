@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestro Aniversario</title>
+  <style>
+    :root {
+      --bg: #faf5f0;
+      --card: #ffffff;
+      --text: #2c221e;
+      --muted: #7a655c;
+      --accent: #b85d68;
+      --accent-soft: #f5e6e8;
+      --border: #eadcd5;
+      --shadow: 0 12px 30px rgba(44, 34, 30, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .lock-screen {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .lock-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .lock-card h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .lock-card p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .pin-input {
+      width: 100%;
+      text-align: center;
+      font-size: 28px;
+      letter-spacing: 0.45em;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      outline: none;
+      color: var(--text);
+      background: #fdfbfa;
+      margin-bottom: 14px;
+    }
+
+    .pin-input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .error-msg {
+      min-height: 22px;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #b42318;
+    }
+
+    .app {
+      display: none;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    .app.visible {
+      display: block;
+    }
+
+    .counter-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .counter-box .label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .counter-box h2 {
+      margin: 0 0 18px;
+      font-size: 24px;
+    }
+
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .time-cell {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 10px;
+    }
+
+    .time-num {
+      display: block;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .time-unit {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .photo-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .photo-card img {
+      display: block;
+      width: 100%;
+      max-height: 520px;
+      object-fit: cover;
+      background: #efe6e0;
+    }
+
+    .photo-caption {
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .letter-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .letter-card h3 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      color: var(--accent);
+    }
+
+    .letter-card p {
+      margin: 0;
+      font-size: 16px;
+      white-space: pre-line;
+    }
+
+    .lock-again-wrap {
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <section id="lockScreen" class="lock-screen">
+    <form id="pinForm" class="lock-card">
+      <div class="lock-badge">Espacio privado</div>
+      <h1>Nuestro Aniversario</h1>
+      <p>Ingresa el PIN para abrir nuestro recorrido.</p>
+      <input
+        id="pinInput"
+        class="pin-input"
+        type="password"
+        inputmode="numeric"
+        maxlength="4"
+        pattern="[0-9]*"
+        placeholder="••••"
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="btn">Entrar</button>
+      <div id="errorMsg" class="error-msg" role="alert"></div>
+    </form>
+  </section>
+
+  <main id="app" class="app" aria-live="polite">
+    <section class="counter-box">
+      <div class="label">Desde el 21 de diciembre de 2021 · 11:47 p. m.</div>
+      <h2>Tiempo juntos</h2>
+      <div class="time-grid">
+        <div class="time-cell">
+          <span id="days" class="time-num">0</span>
+          <span class="time-unit">días</span>
+        </div>
+        <div class="time-cell">
+          <span id="hours" class="time-num">00</span>
+          <span class="time-unit">horas</span>
+        </div>
+        <div class="time-cell">
+          <span id="minutes" class="time-num">00</span>
+          <span class="time-unit">minutos</span>
+        </div>
+        <div class="time-cell">
+          <span id="seconds" class="time-num">00</span>
+          <span class="time-unit">segundos</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery">
+      <article class="photo-card">
+        <img src="foto1.jpg" alt="Primera noche que dormimos juntos" />
+        <div class="photo-caption">Primera noche que dormimos juntos ❤️</div>
+      </article>
+      <article class="photo-card">
+        <img src="foto2.jpg" alt="Nuestro primer emprendimiento" />
+        <div class="photo-caption">Nuestro primer emprendimiento ❤️</div>
+      </article>
+      <article class="photo-card">
+        <img src="foto3.jpg" alt="Una foto de nuestros primeros paseos con nuestra hija" />
+        <div class="photo-caption">Una foto de nuestros primeros paseos con nuestra hija ❤️</div>
+      </article>
+      <article class="photo-card">
+        <img src="foto4.jpg" alt="Primer viaje largo en moto" />
+        <div class="photo-caption">Primer viaje largo en moto ❤️</div>
+      </article>
+      <article class="photo-card">
+        <img src="foto5.jpg" alt="Nuestro primer hijo" />
+        <div class="photo-caption">Nuestro primer hijo</div>
+      </article>
+    </section>
+
+    <section class="letter-card">
+      <h3>Para ti</h3>
+      <p>Hoy, hace 5 años nos hicimos novios. Nunca pensé que se podía pasar tantas cosas con alguien, mucho menos pensé descubrir el amor de esta manera tan bonita, gracias a ti descubri el significado de "Primera vez" y lo hermoso que es. Gracias por darme la dicha de ser tu pareja y darme el gusto de la primera vez en muchas cosas que para mí son importantes, Nuestros primeros viajes, primeras salida, primeras aventuras, primeras veces que dormimos juntos y nuestro primer hijo, son cosas que cuando las recuerdo me hace estar agradecido del amor y de ti por dármelo. Te amo hoy mañana y siempre ❤️</p>
+    </section>
+
+    <div class="lock-again-wrap">
+      <button id="lockBtn" type="button" class="btn-ghost">Bloquear de nuevo</button>
+    </div>
+  </main>
+
+  <script>
+    const CORRECT_PIN = "2112";
+    const START_DATE = new Date(2021, 11, 21, 23, 47, 0);
+
+    const lockScreen = document.getElementById("lockScreen");
+    const app = document.getElementById("app");
+    const pinForm = document.getElementById("pinForm");
+    const pinInput = document.getElementById("pinInput");
+    const errorMsg = document.getElementById("errorMsg");
+    const lockBtn = document.getElementById("lockBtn");
+
+    function unlock() {
+      lockScreen.style.display = "none";
+      app.classList.add("visible");
+      errorMsg.textContent = "";
+      updateCounter();
+    }
+
+    function lock() {
+      app.classList.remove("visible");
+      lockScreen.style.display = "flex";
+      pinInput.value = "";
+      pinInput.focus();
+    }
+
+    pinForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (pinInput.value.trim() === CORRECT_PIN) {
+        sessionStorage.setItem("anniversary_unlocked", "1");
+        unlock();
+      } else {
+        errorMsg.textContent = "PIN incorrecto. Inténtalo de nuevo.";
+        pinInput.select();
+      }
+    });
+
+    lockBtn.addEventListener("click", () => {
+      sessionStorage.removeItem("anniversary_unlocked");
+      lock();
+    });
+
+    function updateCounter() {
+      const now = new Date();
+      const diffMs = Math.max(0, now - START_DATE);
+      const totalSeconds = Math.floor(diffMs / 1000);
+
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById("days").textContent = String(days);
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    if (sessionStorage.getItem("anniversary_unlocked") === "1") {
+      unlock();
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+  </script>
+</body>
+</html>
